@@ -253,11 +253,25 @@ const credentials=[
  ['health','CMDB Health','2026-11-29']
 ]
 
-// Experience and education rows, including school logos.
-function rows(a){return a.map(([d,o,r,p,s])=>{
- const logo=o.startsWith('YouCode')?'um6p':o.includes('ESTK')?'est':''
- return `<article><time>${d}</time><div><b>${o}</b><h3>${r}</h3>${p?'<p>'+p+'</p>':''}${s?'<div class="tags">'+tags(s)+'</div>':''}</div>${logo?'<div class="school"><img class="'+logo+'" loading="eager" fetchpriority="low" decoding="async" src="'+logo+'.webp" alt="'+(logo==='est'?'EST Kénitra':'UM6P')+'"></div>':''}</article>`
-}).join('')}
+// Match each organisation to its logo in the experience, education and training sections.
+const organisationLogos = [
+  ['YouCode', 'um6p', 'UM6P'],
+  ['ESTK', 'est', 'EST Kénitra'],
+  ['BeeNet Africa', 'beenet', 'BeeNet Africa'],
+  ['UX4MATION', 'ux4mation', 'UX4MATION'],
+  ['Orange Digital Center', 'orange', 'Orange Digital Center'],
+  ['ALX Africa', 'alx', 'ALX Africa']
+];
+
+function rows(a) {
+  return a.map(([d, o, r, p, s]) => {
+    const match = organisationLogos.find(([organisation]) => o.includes(organisation));
+    const logo = match
+      ? `<div class="school${['um6p', 'est'].includes(match[1]) ? '' : ' org-logo'}"><img class="${match[1]}" loading="eager" fetchpriority="low" decoding="async" src="${match[1]}.webp" alt="${match[2]}"></div>`
+      : '';
+    return `<article${logo ? ' class="has-logo"' : ''}><time>${d}</time><div><b>${o}</b><h3>${r}</h3>${p ? '<p>' + p + '</p>' : ''}${s ? '<div class="tags">' + tags(s) + '</div>' : ''}</div>${logo}</article>`;
+  }).join('');
+}
 
 // Shared dialog and document previews.
 const modal=$('dialog')
