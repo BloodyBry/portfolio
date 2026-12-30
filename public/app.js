@@ -371,6 +371,24 @@ function choose(i){
  $('#feature').innerHTML=`<button class="cover f${i}" onclick="show(${i})" aria-label="${t('Open','Ouvrir')} ${n}">${cover}</button><div class="desc"><b>${c}</b><h3>${n}</h3><p>${p}</p><div class="tags">${tags(s)}</div></div>`
 }
 
+// Appearance is independent from the four existing accent palettes.
+// Always start each page load in light mode.
+let appearance = 'light';
+function applyAppearance(){
+ document.documentElement.dataset.mode=appearance;
+ const btn=$('.theme-toggle');
+ if(!btn)return;
+ const isDark=appearance==='dark';
+ btn.setAttribute('aria-pressed',String(isDark));
+ btn.setAttribute('aria-label',t('Dark mode','Mode sombre'));
+ btn.title=isDark?t('Switch to light mode','Passer en mode clair'):t('Switch to dark mode','Passer en mode sombre');
+ btn.innerHTML=isDark?'<span aria-hidden="true">☀</span>':'<span aria-hidden="true">☾</span>';
+}
+function toggleAppearance(){
+ appearance=appearance==='dark'?'light':'dark';
+ applyAppearance();
+}
+
 // Palette and motion preferences are stored in the visitor’s browser.
 function colorCycle(){
  tone=(tone+1)%colors.length
@@ -411,7 +429,8 @@ function render(){
  document.documentElement.lang=fr?'fr':'en'
  document.documentElement.dataset.tone=colors[tone]
  let nav=['profiles','projects','experience','education','skills','credentials','running'],names=[t('About','Profil'),t('Projects','Projets'),t('Experience','Expérience'),t('Education','Formation'),t('Skills','Compétences'),'Certifications',t('Off Screen','Hors écran')]
- $('header').innerHTML=`<div class="wrap top"><a href="#" class="brand" aria-label="Adnane El Yazidi">${flower}Adnane.</a><nav>${nav.map((n,i)=>'<a href="#'+n+'">'+names[i]+'</a>').join('')}</nav><div class="lang">${['EN','FR'].map((l,i)=>`<button aria-pressed="${i===+fr}" onclick="change(${!!i})">${l}</button>`).join('')}</div><a class="contact" href="#contact" onclick="menu(false)">Contact</a><button class="menu" aria-expanded="false" aria-label="Menu">${icon('menu')}</button></div>`
+ $('header').innerHTML=`<div class="wrap top"><a href="#" class="brand" aria-label="Adnane El Yazidi">${flower}Adnane.</a><nav>${nav.map((n,i)=>'<a href="#'+n+'">'+names[i]+'</a>').join('')}<a class="nav-contact" href="#contact">Contact</a></nav><div class="lang">${['EN','FR'].map((l,i)=>`<button aria-pressed="${i===+fr}" onclick="change(${!!i})">${l}</button>`).join('')}</div><a class="contact" href="#contact" onclick="menu(false)">Contact</a><button class="menu" aria-expanded="false" aria-label="Menu">${icon('menu')}</button><button class="theme-toggle" type="button" onclick="toggleAppearance()"></button></div>`
+ applyAppearance();
  $('.menu').onclick=()=>menu(!$('nav').classList.contains('open'))
  $('nav').onclick=()=>menu(false)
  $('main').innerHTML=`<section class="intro"><div class="wrap hero"><div class="copy"><div class="hello">${t("Hey, I’m","Salut, moi c’est")}<i></i></div>
@@ -427,7 +446,24 @@ function render(){
 <div class="dark"><div class="wrap block" id="skills"><h2>${t('Technical skills','Compétences techniques')}</h2><div class="grid">${[[t('Languages','Langages'),'JavaScript · TypeScript · PHP · SQL · HTML · CSS'],['Front-end','React · Vue.js · Tailwind CSS · Bootstrap · EJS · Blade'],['Back-end','Node.js · Express · NestJS · Laravel · Filament · REST API'],[t('Databases','Bases de données'),'MongoDB · Mongoose · MySQL · PostgreSQL'],['ServiceNow','ITSM · CMDB · CSDM · CMDB Health · Query Builder'],[t('Security & testing','Sécurité et tests'),'JWT · Joi · '+t('Role-based access · Unit and integration tests','Contrôle par rôle · Tests unitaires et d’intégration')],[t('Tools & methods','Outils et méthodes'),'Git · GitHub · Docker · npm · Postman · Jira · Agile/Scrum'],[t('Collaboration','Travail en équipe'),t('Communication · Adaptability · Problem solving','Communication · Adaptabilité · Résolution de problèmes')]].map(([n,s])=>'<div><h3>'+n+'</h3>'+s+'</div>').join('')}</div></div></div>
  <div class="wrap block" id="credentials"><h2>${t('Certifications &amp; <em>training</em>','Certifications et <em>formations</em>')}</h2><div class="certs">${certs()}</div>${rows([['12 / 2024','Orange Digital Center · Rabat',t('Web development training','Formation en développement web')],['04 / 2024','ALX Africa · Casablanca','AI Career Essentials (AiCE)']])}</div>
  <div class="wrap block" id="running"><div class="lead"><div><b>${t('Running','Course à pied')}</b><h2>${t('Off <em>Screen</em>','Hors <em>écran</em>')}</h2></div><p>${t('I run with Kenitra Running Club. Most of my kilometres are ordinary training runs, but a few come with a race bib and a medal. Here are three moments from race days, including my finish at the Casablanca Half Marathon.','Je cours avec le Kenitra Running Club. La plupart des kilomètres se font à l’entraînement. Certains se terminent avec un dossard et une médaille. Voici trois souvenirs de course, dont mon arrivée au semi-marathon de Casablanca.')}</p></div><div class="photos">${media().running.map(([src,cap],i)=>`<button onclick="run(${i})"><img src="${src}" loading="eager" fetchpriority="low" decoding="async" alt=""><span>${cap}</span></button>`).join('')}</div></div>`
- $('footer').innerHTML=`<div id="contact" class="wrap block"><h2>${t('Get in <em>touch</em>','Me <em>contacter</em>')}</h2><a href="mailto:${email}">${email}</a><div class="social">${social}</div></div>`
+ $('footer').innerHTML=`<div id="contact" class="block split-footer">
+  <div class="poster-left">
+   <span class="footer-kicker">Contact</span>
+   <h2>${t('Don’t be<br>a stranger<span>.</span>','Faisons<br>connaissance<span>.</span>')}</h2>
+   <a class="poster-cta" href="mailto:${email}">${t('Get in touch','Échangeons ensemble')} <span aria-hidden="true">↗</span></a>
+   <div class="poster-name">Adnane<br>El Yazidi<span>.</span></div>
+  </div>
+  <div class="poster-right">
+   <div class="poster-heading"><span class="footer-kicker">${t('Find me online','Retrouvez-moi en ligne')}</span>${flower}</div>
+   <div class="poster-directory">
+    <a href="mailto:${email}"><span><small>${t('Write','M’écrire')}</small>Email</span><span class="poster-arrow" aria-hidden="true">↗</span></a>
+    <a href="${gh}" target="_blank" rel="noopener noreferrer"><span><small>${t('Explore my code','Découvrir mes projets')}</small>GitHub</span><span class="poster-arrow" aria-hidden="true">↗</span></a>
+    <a href="${li}" target="_blank" rel="noopener noreferrer"><span><small>${t('Connect professionally','Échangeons professionnellement')}</small>LinkedIn</span><span class="poster-arrow" aria-hidden="true">↗</span></a>
+   </div>
+   <a class="poster-email" href="mailto:${email}">${email}</a>
+   <div class="poster-bottom"><span>© ${new Date().getFullYear()} Adnane El Yazidi</span><a href="#">${t('Back to top','Retour en haut')} <span aria-hidden="true">↑</span></a></div>
+  </div>
+ </div>`
  list(filter,selected);profile(current);motion()
  activeSection();observer.disconnect()
  document.querySelectorAll('.block').forEach(el=>observer.observe(el))
