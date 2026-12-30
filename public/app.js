@@ -256,7 +256,7 @@ const credentials=[
 // Experience and education rows, including school logos.
 function rows(a){return a.map(([d,o,r,p,s])=>{
  const logo=o.startsWith('YouCode')?'um6p':o.includes('ESTK')?'est':''
- return `<article><time>${d}</time><div><b>${o}</b><h3>${r}</h3>${p?'<p>'+p+'</p>':''}${s?'<div class="tags">'+tags(s)+'</div>':''}</div>${logo?'<div class="school"><img class="'+logo+'" loading="lazy" src="'+logo+'.webp" alt="'+(logo==='est'?'EST Kénitra':'UM6P')+'"></div>':''}</article>`
+ return `<article><time>${d}</time><div><b>${o}</b><h3>${r}</h3>${p?'<p>'+p+'</p>':''}${s?'<div class="tags">'+tags(s)+'</div>':''}</div>${logo?'<div class="school"><img class="'+logo+'" loading="eager" fetchpriority="low" decoding="async" src="'+logo+'.webp" alt="'+(logo==='est'?'EST Kénitra':'UM6P')+'"></div>':''}</article>`
 }).join('')}
 
 // Shared dialog and document previews.
@@ -277,7 +277,7 @@ function certificate(i){
  openModal(`<div class="lightbar"><strong>${name}</strong>${pdf(id)}</div><img class="proof" src="${id}.png" alt="${name}">`,name,'wide')
 }
 function certs(){
- return credentials.map(([id,name,date],i)=>`<section><button class="preview" aria-label="${t('View','Voir')} ${name}" onclick="certificate(${i})"><img loading="lazy" src="${id}.png" alt="${name}"></button><b>ServiceNow${i?' · Micro-Certification':''}</b><h3>${name}</h3><time>${new Intl.DateTimeFormat(fr?'fr-FR':'en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(date))}</time><div class="links"><button onclick="certificate(${i})">${t('View','Agrandir')}</button>${pdf(id)}</div></section>`).join('')
+ return credentials.map(([id,name,date],i)=>`<section><button class="preview" aria-label="${t('View','Voir')} ${name}" onclick="certificate(${i})"><img loading="eager" fetchpriority="low" decoding="async" src="${id}.png" alt="${name}"></button><b>ServiceNow${i?' · Micro-Certification':''}</b><h3>${name}</h3><time>${new Intl.DateTimeFormat(fr?'fr-FR':'en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(date))}</time><div class="links"><button onclick="certificate(${i})">${t('View','Agrandir')}</button>${pdf(id)}</div></section>`).join('')
 }
 
 // Project images are keyed by project index. Running photos use a separate key.
@@ -412,7 +412,7 @@ function render(){
  <div class="wrap block" id="education"><h2>${names[3]}</h2>${rows(education())}</div>
 <div class="dark"><div class="wrap block" id="skills"><h2>${t('Technical skills','Compétences techniques')}</h2><div class="grid">${[[t('Languages','Langages'),'JavaScript · TypeScript · PHP · SQL · HTML · CSS'],['Front-end','React · Vue.js · Tailwind CSS · Bootstrap · EJS · Blade'],['Back-end','Node.js · Express · NestJS · Laravel · Filament · REST API'],[t('Databases','Bases de données'),'MongoDB · Mongoose · MySQL · PostgreSQL'],['ServiceNow','ITSM · CMDB · CSDM · CMDB Health · Query Builder'],[t('Security & testing','Sécurité et tests'),'JWT · Joi · '+t('Role-based access · Unit and integration tests','Contrôle par rôle · Tests unitaires et d’intégration')],[t('Tools & methods','Outils et méthodes'),'Git · GitHub · Docker · npm · Postman · Jira · Agile/Scrum'],[t('Collaboration','Travail en équipe'),t('Communication · Adaptability · Problem solving','Communication · Adaptabilité · Résolution de problèmes')]].map(([n,s])=>'<div><h3>'+n+'</h3>'+s+'</div>').join('')}</div></div></div>
  <div class="wrap block" id="credentials"><h2>${t('Certifications &amp; <em>training</em>','Certifications et <em>formations</em>')}</h2><div class="certs">${certs()}</div>${rows([['12 / 2024','Orange Digital Center · Rabat',t('Web development training','Formation en développement web')],['04 / 2024','ALX Africa · Casablanca','AI Career Essentials (AiCE)']])}</div>
- <div class="wrap block" id="running"><div class="lead"><div><b>${t('Running','Course à pied')}</b><h2>${t('Off <em>Screen</em>','Hors <em>écran</em>')}</h2></div><p>${t('I run with Kenitra Running Club. Most of my kilometres are ordinary training runs, but a few come with a race bib and a medal. Here are three moments from race days, including my finish at the Casablanca Half Marathon.','Je cours avec le Kenitra Running Club. La plupart des kilomètres se font à l’entraînement. Certains se terminent avec un dossard et une médaille. Voici trois souvenirs de course, dont mon arrivée au semi-marathon de Casablanca.')}</p></div><div class="photos">${media().running.map(([src,cap],i)=>`<button onclick="run(${i})"><img src="${src}" loading="lazy" alt=""><span>${cap}</span></button>`).join('')}</div></div>`
+ <div class="wrap block" id="running"><div class="lead"><div><b>${t('Running','Course à pied')}</b><h2>${t('Off <em>Screen</em>','Hors <em>écran</em>')}</h2></div><p>${t('I run with Kenitra Running Club. Most of my kilometres are ordinary training runs, but a few come with a race bib and a medal. Here are three moments from race days, including my finish at the Casablanca Half Marathon.','Je cours avec le Kenitra Running Club. La plupart des kilomètres se font à l’entraînement. Certains se terminent avec un dossard et une médaille. Voici trois souvenirs de course, dont mon arrivée au semi-marathon de Casablanca.')}</p></div><div class="photos">${media().running.map(([src,cap],i)=>`<button onclick="run(${i})"><img src="${src}" loading="eager" fetchpriority="low" decoding="async" alt=""><span>${cap}</span></button>`).join('')}</div></div>`
  $('footer').innerHTML=`<div id="contact" class="wrap block"><h2>${t('Get in <em>touch</em>','Me <em>contacter</em>')}</h2><a href="mailto:${email}">${email}</a><div class="social">${social}</div></div>`
  list(filter,selected);profile(current);motion()
  activeSection();observer.disconnect()
@@ -436,6 +436,32 @@ const profiles=[['Full-stack',t('From a fault report to a repair','Du signalemen
 $('#choices').innerHTML=profiles.map(([n],i)=>'<button aria-pressed="'+(i===k)+'" onclick="profile('+i+')">'+n+'</button>').join('')
 let [n,h,p,a,j]=profiles[k];$('#focus').innerHTML='<h3>'+h+'</h3><p>'+p+'</p><div class="tags">'+tags(a)+'</div>'+(j===undefined?'<a class="more" href="#credentials">'+t('Credentials','Certifications')+'</a>':'<button class="more" onclick="show('+j+')">'+projects()[j][0]+' ＋</button>')}
 render()
+
+// Download project gallery images in the background after the page has rendered.
+// Keep low request priority so the visible portrait and main content come first.
+const preloadedProjectImages = new Map();
+function preloadProjectImages() {
+  // Honour the visitor's data-saver preference when available.
+  if (navigator.connection?.saveData) return;
+  for (const [key, photos] of Object.entries(media())) {
+    if (key === 'running') continue; // These photos already load in the main page.
+    for (const [src] of photos) {
+      if (preloadedProjectImages.has(src) || document.querySelector('img[src="' + src + '"]')) continue;
+      const img = new Image();
+      img.fetchPriority = 'low';
+      img.decoding = 'async';
+      img.src = src;
+      preloadedProjectImages.set(src, img);
+    }
+  }
+}
+window.addEventListener('load', () => {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(preloadProjectImages, { timeout: 1000 });
+  } else {
+    window.setTimeout(preloadProjectImages, 0);
+  }
+}, { once: true });
 
 // Navigation highlight as the page scrolls.
 function activeSection(){
