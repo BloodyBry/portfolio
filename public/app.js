@@ -429,7 +429,7 @@ function render(){
  document.documentElement.lang=fr?'fr':'en'
  document.documentElement.dataset.tone=colors[tone]
  let nav=['profiles','projects','experience','education','skills','credentials','running'],names=[t('About','Profil'),t('Projects','Projets'),t('Experience','Expérience'),t('Education','Formation'),t('Skills','Compétences'),'Certifications',t('Off Screen','Hors écran')]
- $('header').innerHTML=`<div class="wrap top"><a href="#" class="brand" aria-label="Adnane El Yazidi">${flower}Adnane.</a><nav>${nav.map((n,i)=>'<a href="#'+n+'">'+names[i]+'</a>').join('')}<a class="nav-contact" href="#contact">Contact</a></nav><div class="lang">${['EN','FR'].map((l,i)=>`<button aria-pressed="${i===+fr}" onclick="change(${!!i})">${l}</button>`).join('')}</div><a class="contact" href="#contact" onclick="menu(false)">Contact</a><button class="menu" aria-expanded="false" aria-label="Menu">${icon('menu')}</button><button class="theme-toggle" type="button" onclick="toggleAppearance()"></button></div>`
+ $('header').innerHTML=`<div class="wrap top"><a href="#" class="brand" aria-label="Adnane El Yazidi">Adnane.</a><nav>${nav.map((n,i)=>'<a href="#'+n+'">'+names[i]+'</a>').join('')}<a class="nav-contact" href="#contact">Contact</a></nav><div class="lang">${['EN','FR'].map((l,i)=>`<button aria-pressed="${i===+fr}" onclick="change(${!!i})">${l}</button>`).join('')}</div><a class="contact" href="#contact" onclick="menu(false)">Contact</a><button class="menu" aria-expanded="false" aria-label="Menu">${icon('menu')}</button><button class="theme-toggle" type="button" onclick="toggleAppearance()"></button></div>`
  applyAppearance();
  $('.menu').onclick=()=>menu(!$('nav').classList.contains('open'))
  $('nav').onclick=()=>menu(false)
