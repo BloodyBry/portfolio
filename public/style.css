@@ -487,24 +487,21 @@ header {
   gap: 9px
 }
 
-.flower {
-  display: inline-grid;
-  width: 1.25em;
-  aspect-ratio: 1;
+.code-mark {
+  display: inline-block;
+  flex: none;
   vertical-align: middle;
-  position: relative;
-  place-items: center;
+  white-space: nowrap;
+  font: 800 .85em/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: -.1em;
   color: var(--brass);
-  animation: spin 16s linear infinite
+  transform-origin: center;
+  animation: code-mark-rock 2.6s ease-in-out infinite
 }
 
-.flower i {
-  width: 15%;
-  height: 100%;
-  position: absolute;
-  background: currentColor;
-  transform: rotate(var(--d));
-  border-radius: 1px
+@keyframes code-mark-rock {
+  0%, 100% { transform: rotate(-11deg) }
+  50% { transform: rotate(12deg) }
 }
 
 nav {
@@ -884,13 +881,13 @@ em {
   letter-spacing: -.045em
 }
 
-.belt .flower {
+.belt .code-mark {
   margin: 0 3.5vw;
   color: var(--pop);
-  width: .92em
+  font-size: .85em
 }
 
-.belt span:nth-child(even) .flower {
+.belt span:nth-child(even) .code-mark {
   color: var(--spot)
 }
 
@@ -1072,10 +1069,14 @@ h3 {
   border-color: transparent
 }
 
-.index button[aria-pressed=true]:after {
-  content: '✳';
-  font-size: 1.1em;
-  animation: spin 12s linear infinite
+.index button .code-mark {
+  display: none;
+  margin-left: 10px
+}
+
+.index button[aria-pressed=true] .code-mark {
+  display: inline-block;
+  color: inherit
 }
 
 .viewer {
@@ -1485,7 +1486,7 @@ dialog {
   .belt {
     padding: 19px 0
   }
-  .belt .flower {
+  .belt .code-mark {
     margin: 0 23px
   }
   .lead,.profile,.grid,.certs,.photos,#catalog {
@@ -1598,9 +1599,6 @@ dialog {
   .actions a {
     padding: 10px;
     font-size: .8rem
-  }
-  .brand .flower {
-    display: none
   }
   .top {
     gap: 11px
@@ -1894,7 +1892,7 @@ footer .split-footer {
   gap: 16px;
   align-items: center;
 }
-.poster-heading .flower { font-size: 2rem; }
+.poster-heading .code-mark { font-size: 2rem; }
 .poster-directory {
   display: flex;
   flex-direction: column;
@@ -1971,4 +1969,8 @@ footer .split-footer {
 }
 @media (prefers-reduced-motion:reduce) {
   .theme-toggle,.poster-cta span,.poster-arrow { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-mark { animation: none }
 }

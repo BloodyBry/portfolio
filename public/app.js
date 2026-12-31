@@ -337,7 +337,7 @@ function list(k,which){
  const filtered=order.filter(i=>!k||data[i][1]===k)
  selected=filtered.includes(which)?which:filtered[0]
  $('#filters').innerHTML=[t('All','Tous'),'Web','API & Back-end',t('Product design','Conception')].map((s,i)=>`<button aria-pressed="${i===k}" onclick="list(${i})">${s}</button>`).join('')
- $('#catalog').innerHTML='<div class="index" aria-label="'+t('Project list','Liste des projets')+'">'+filtered.map(i=>'<button onclick="choose('+i+')" data-item="'+i+'">'+data[i][0]+'</button>').join('')+'</div><div class="viewer"><div id="feature" aria-live="polite"></div><div class="controls"><button id="details" class="primary" onclick="show(selected)">'+t('Project details','Voir le projet')+' ＋</button>'+(filtered.length>1?'<span id="position"></span><button class="round" onclick="step(-1)" aria-label="'+t('Previous project','Projet précédent')+'">'+icon('chevron-left')+'</button><button class="round" onclick="step(1)" aria-label="'+t('Next project','Projet suivant')+'">'+icon('chevron-right')+'</button>':'')+'</div></div>'
+ $('#catalog').innerHTML='<div class="index" aria-label="'+t('Project list','Liste des projets')+'">'+filtered.map(i=>'<button onclick="choose('+i+')" data-item="'+i+'">'+data[i][0]+codeMark+'</button>').join('')+'</div><div class="viewer"><div id="feature" aria-live="polite"></div><div class="controls"><button id="details" class="primary" onclick="show(selected)">'+t('Project details','Voir le projet')+' ＋</button>'+(filtered.length>1?'<span id="position"></span><button class="round" onclick="step(-1)" aria-label="'+t('Previous project','Projet précédent')+'">'+icon('chevron-left')+'</button><button class="round" onclick="step(1)" aria-label="'+t('Next project','Projet suivant')+'">'+icon('chevron-right')+'</button>':'')+'</div></div>'
  choose(selected)
  swipe($('#feature'),step)
 }
@@ -404,11 +404,11 @@ function motion(toggle=false){
  btn.title=btn.getAttribute('aria-label')
  btn.innerHTML=paused?'▶':'Ⅱ'
 }
-const flower='<i class="flower" aria-hidden="true">'+Array.from({length:6},(_,i)=>'<i style="--d:'+i*30+'deg"></i>').join('')+'</i>'
+const codeMark='<i class="code-mark" aria-hidden="true">&lt;/&gt;</i>'
 
 // Scrolling technology strip.
 const tech=['JavaScript','React','Node.js','MongoDB','Laravel','ServiceNow','TypeScript','NestJS','PostgreSQL','Docker']
-function strip(){return '<div class="strip"><div class="belt">'+[0,1].map(j=>'<div aria-hidden="'+!!j+'">'+tech.map(x=>'<span>'+flower+x+'</span>').join('')+'</div>').join('')+'</div><button class="motion" onclick="motion(true)"></button></div>'}
+function strip(){return '<div class="strip"><div class="belt">'+[0,1].map(j=>'<div aria-hidden="'+!!j+'">'+tech.map(x=>'<span>'+codeMark+x+'</span>').join('')+'</div>').join('')+'</div><button class="motion" onclick="motion(true)"></button></div>'}
 function sticker(){
  let title=t('Change colors','Changer de couleur')
  let label=(title+' ✦ ').repeat(2)
@@ -454,7 +454,7 @@ function render(){
    <div class="poster-name">Adnane<br>El Yazidi<span>.</span></div>
   </div>
   <div class="poster-right">
-   <div class="poster-heading"><span class="footer-kicker">${t('Find me online','Retrouvez-moi en ligne')}</span>${flower}</div>
+   <div class="poster-heading"><span class="footer-kicker">${t('Find me online','Retrouvez-moi en ligne')}</span>${codeMark}</div>
    <div class="poster-directory">
     <a href="mailto:${email}"><span><small>${t('Write','M’écrire')}</small>Email</span><span class="poster-arrow" aria-hidden="true">↗</span></a>
     <a href="${gh}" target="_blank" rel="noopener noreferrer"><span><small>${t('Explore my code','Découvrir mes projets')}</small>GitHub</span><span class="poster-arrow" aria-hidden="true">↗</span></a>
